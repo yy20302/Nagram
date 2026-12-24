@@ -95,6 +95,54 @@ keystorePwd = keystorePwd ?: System.getenv("KEYSTORE_PASS")
 alias = alias ?: System.getenv("ALIAS_NAME")
 pwd = pwd ?: System.getenv("ALIAS_PASS")
 
+// Liquid Glass fork fallback signing: when no CI secrets are configured,
+// decode a throwaway self-signed keystore (public placeholder password,
+// personal builds only) so assembleRelease can sign. Upstream secret-based
+// signing above takes precedence when present.
+if (keystorePwd == null) {
+    def lgKeystoreB64 =
+        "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" 
+    project.file("release.keystore").bytes = Base64.decoder.decode(lgKeystoreB64)
+    keystorePwd = "liquidglass"
+    alias = "liquidglass"
+    pwd = "liquidglass"
+}
+
 def sentry_upload = sentry_token != null && !sentry_token.isEmpty()
 
 def targetTask = ""
