@@ -1,0 +1,3 @@
+Liquid Glass build trigger
+Date: 2026-12-24
+Branch: dev (liquid glass theme)
