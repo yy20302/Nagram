@@ -1691,9 +1691,9 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
+            if ("Liquid Glass Dark".equals(name) || "Dark Blue".equals(name) || "Night".equals(name) || "AMOLED".equals(name) || "Monet Dark".equals(name) || "Monet AMOLED".equals(name)) {
                 isDark = DARK;
-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
+            } else if ("Liquid Glass".equals(name) || "Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
             }
             if (isDark == UNKNOWN && pathToFile != null) {
@@ -4033,7 +4033,7 @@ public class Theme {
                 new int[]    {          0,                             52,                            46,                            57,                            45,                            64,                            52,                            35,                            36,                            41,                            50,                            50,                            35,                            38,                            37,                            30 }
                 );
         sortAccents(themeInfo);
-        themes.add(currentDayTheme = defaultTheme = themeInfo);
+        themes.add(themeInfo);
         themesDict.put("Blue", themeInfo);
 
         themeInfo = new ThemeInfo();
@@ -4068,7 +4068,7 @@ public class Theme {
                 );
         sortAccents(themeInfo);
         themes.add(themeInfo);
-        themesDict.put("Dark Blue", currentNightTheme = themeInfo);
+        themesDict.put("Dark Blue", themeInfo);
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Arctic Blue";
@@ -4164,6 +4164,28 @@ public class Theme {
         );
         themes.add(themeInfo);
         themesDict.put("AMOLED", themeInfo);
+
+        // Liquid Glass (iOS 27 style): translucent glass surfaces, iOS palette.
+        // Default day/night themes for fresh installs; switchable in Settings > Appearance.
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Liquid Glass";
+        themeInfo.assetName = "liquidglass.attheme";
+        themeInfo.previewBackgroundColor = 0xffe9eef5;
+        themeInfo.previewInColor = 0xffffffff;
+        themeInfo.previewOutColor = 0xff007aff;
+        themeInfo.sortIndex = -2;
+        themes.add(currentDayTheme = defaultTheme = themeInfo);
+        themesDict.put("Liquid Glass", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Liquid Glass Dark";
+        themeInfo.assetName = "liquidglass_dark.attheme";
+        themeInfo.previewBackgroundColor = 0xff0b0f16;
+        themeInfo.previewInColor = 0xff2c2c2e;
+        themeInfo.previewOutColor = 0xff0a84ff;
+        themeInfo.sortIndex = -1;
+        themes.add(themeInfo);
+        themesDict.put("Liquid Glass Dark", currentNightTheme = themeInfo);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             themeInfo = new ThemeInfo();
