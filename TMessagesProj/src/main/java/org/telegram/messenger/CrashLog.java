@@ -77,17 +77,37 @@ public final class CrashLog {
                 + ", Android " + Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + ")\n"
                 + "thread: " + thread.getName() + "\n"
                 + sw + "\n";
+        writeDiagnostic(context, FILE_NAME, text);
+    }
+
+    /** Shared by CrashLog and AnrWatchdog: Download first, external files fallback. */
+    public static void writeDiagnostic(Context context, String fileName, String text) {
         byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
-        if (!writeToDownloads(context, bytes)) {
-            writeToExternalFiles(context, bytes);
+        if (!writeToDownloads(context, fileName, bytes)) {
+            writeToExternalFiles(context, fileName, bytes);
         }
     }
 
-    private static boolean writeToDownloads(Context context, byte[] bytes) {
+    public static String header(Context context, String title) {
+        String version = "unknown";
+        try {
+            PackageInfo info = context.getPackageManager()
+                    .getPackageInfo(context.getPackageName(), 0);
+            version = info.versionName + " (" + info.versionCode + ")";
+        } catch (Throwable ignore) {
+        }
+        return "==== " + title + " ====\n"
+                + "time: " + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date()) + "\n"
+                + "app: " + context.getPackageName() + " " + version + "\n"
+                + "device: " + Build.MANUFACTURER + " " + Build.MODEL
+                + ", Android " + Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + ")\n";
+    }
+
+    private static boolean writeToDownloads(Context context, String fileName, byte[] bytes) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ContentValues values = new ContentValues();
-                values.put(MediaStore.Downloads.DISPLAY_NAME, FILE_NAME);
+                values.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
                 values.put(MediaStore.Downloads.MIME_TYPE, "text/plain");
                 values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                 Uri uri = context.getContentResolver()
@@ -107,7 +127,7 @@ public final class CrashLog {
             if (dir == null) {
                 return false;
             }
-            try (FileOutputStream out = new FileOutputStream(new File(dir, FILE_NAME), true)) {
+            try (FileOutputStream out = new FileOutputStream(new File(dir, fileName), true)) {
                 out.write(bytes);
             }
             return true;
@@ -116,13 +136,13 @@ public final class CrashLog {
         }
     }
 
-    private static void writeToExternalFiles(Context context, byte[] bytes) {
+    private static void writeToExternalFiles(Context context, String fileName, byte[] bytes) {
         try {
             File dir = context.getExternalFilesDir(null);
             if (dir == null) {
                 dir = context.getFilesDir();
             }
-            try (FileOutputStream out = new FileOutputStream(new File(dir, FILE_NAME), true)) {
+            try (FileOutputStream out = new FileOutputStream(new File(dir, fileName), true)) {
                 out.write(bytes);
             }
         } catch (Throwable ignore) {
