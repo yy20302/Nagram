@@ -4036,7 +4036,7 @@ public class Theme {
                 new int[]    {          0,                             52,                            46,                            57,                            45,                            64,                            52,                            35,                            36,                            41,                            50,                            50,                            35,                            38,                            37,                            30 }
                 );
         sortAccents(themeInfo);
-        themes.add(themeInfo);
+        themes.add(currentDayTheme = defaultTheme = themeInfo);
         themesDict.put("Blue", themeInfo);
 
         themeInfo = new ThemeInfo();
@@ -4071,7 +4071,7 @@ public class Theme {
                 );
         sortAccents(themeInfo);
         themes.add(themeInfo);
-        themesDict.put("Dark Blue", themeInfo);
+        themesDict.put("Dark Blue", currentNightTheme = themeInfo);
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Arctic Blue";
@@ -4169,7 +4169,8 @@ public class Theme {
         themesDict.put("AMOLED", themeInfo);
 
         // Liquid Glass (iOS 27 style): translucent glass surfaces, iOS palette.
-        // Default day/night themes for fresh installs; switchable in Settings > Appearance.
+        // Optional themes (Settings > Appearance); defaults stay Blue / Dark Blue
+        // so a theme-parsing issue can never block app startup.
         themeInfo = new ThemeInfo();
         themeInfo.name = "Liquid Glass";
         themeInfo.assetName = "liquidglass.attheme";
@@ -4191,7 +4192,7 @@ public class Theme {
                 new int[]    {          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0 }
                 );
         sortAccents(themeInfo);
-        themes.add(currentDayTheme = defaultTheme = themeInfo);
+        themes.add(themeInfo);
         themesDict.put("Liquid Glass", themeInfo);
 
         themeInfo = new ThemeInfo();
@@ -4216,7 +4217,7 @@ public class Theme {
                 );
         sortAccents(themeInfo);
         themes.add(themeInfo);
-        themesDict.put("Liquid Glass Dark", currentNightTheme = themeInfo);
+        themesDict.put("Liquid Glass Dark", themeInfo);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             themeInfo = new ThemeInfo();
