@@ -26,9 +26,13 @@ jint JNI_OnLoad(JavaVM *vm, void *reserved) {
 		return -1;
 	}
 
-    if (verifySign(env) != JNI_OK) {
-        return JNI_ERR;
-    }
+    // Liquid Glass fork: signature check disabled for self-signed personal
+    // builds (upstream compilation guide step 4). With the check enabled,
+    // JNI_OnLoad returns JNI_ERR, the native library fails to load, and the
+    // app hangs on the splash screen with a dead main thread.
+    // if (verifySign(env) != JNI_OK) {
+    //     return JNI_ERR;
+    // }
 
     if (videoOnJNILoad(vm, env) != JNI_TRUE) {
         return -1;
