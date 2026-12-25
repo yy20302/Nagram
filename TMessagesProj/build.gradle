@@ -309,8 +309,11 @@ android {
         release {
             debuggable false
             jniDebuggable false
-            minifyEnabled true
-            shrinkResources true
+            // Liquid Glass fork: debug.yml builds assembleRelease; keep it
+            // unobfuscated so ANR/crash stack traces are readable while
+            // debugging the startup hang. Personal build only.
+            minifyEnabled false
+            shrinkResources false
             multiDexEnabled true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             matchingFallbacks = ["release", "debug"]

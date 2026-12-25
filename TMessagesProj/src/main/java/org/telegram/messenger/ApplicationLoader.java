@@ -104,6 +104,7 @@ public class ApplicationLoader extends Application {
         CrashLog.install(base);
         // Liquid Glass fork: ANR watchdog (main-thread block -> stack trace file).
         AnrWatchdog.start(base);
+        AnrWatchdog.breadcrumb("ApplicationLoader.attachBaseContext");
         try {
             applicationContext = getApplicationContext();
         } catch (Throwable ignore) {
@@ -218,6 +219,7 @@ public class ApplicationLoader extends Application {
     }
 
     public static void postInitApplication() {
+        AnrWatchdog.breadcrumb("postInitApplication start inited=" + applicationInited);
         if (applicationInited || applicationContext == null) {
             return;
         }
@@ -298,6 +300,7 @@ public class ApplicationLoader extends Application {
         }
         // init fcm
         initPushServices();
+        AnrWatchdog.breadcrumb("postInitApplication end");
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("app initied");
         }
@@ -340,6 +343,7 @@ public class ApplicationLoader extends Application {
 
     @Override
     public void onCreate() {
+        AnrWatchdog.breadcrumb("ApplicationLoader.onCreate start");
         applicationLoaderInstance = this;
         try {
             applicationContext = getApplicationContext();
@@ -373,6 +377,7 @@ public class ApplicationLoader extends Application {
         Utilities.stageQueue.postRunnable(() -> SignturesKt.checkMT(this));
 
         NativeLoader.initNativeLibs(ApplicationLoader.applicationContext);
+        AnrWatchdog.breadcrumb("native libs loaded");
 
         try {
             ConnectionsManager.native_setJava(false);
@@ -402,6 +407,7 @@ public class ApplicationLoader extends Application {
 
         applicationHandler = new Handler(applicationContext.getMainLooper());
 
+        AnrWatchdog.breadcrumb("ApplicationLoader.onCreate end");
         LauncherIconController.tryFixLauncherIconIfNeeded();
         ProxyRotationController.init();
 
