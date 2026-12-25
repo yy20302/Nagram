@@ -100,6 +100,8 @@ public class ApplicationLoader extends Application {
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
+        // Liquid Glass fork: install crash-to-file logging as early as possible.
+        CrashLog.install(base);
         try {
             applicationContext = getApplicationContext();
         } catch (Throwable ignore) {
